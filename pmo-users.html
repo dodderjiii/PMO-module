@@ -124,44 +124,7 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Dr. Ayesha Khan</strong></td>
-                <td>ayesha.khan@gims.edu.pk</td>
-                <td><span class="role-badge role-pmo">PMO Head</span></td>
-                <td>Computer Science</td>
-                <td>
-                  <button class="action-btn-edit">Edit</button>
-                  <button class="action-btn-delete">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Dr. Usman Tariq</strong></td>
-                <td>usman.tariq@gims.edu.pk</td>
-                <td><span class="role-badge role-teacher">Faculty</span></td>
-                <td>Software Engineering</td>
-                <td>
-                  <button class="action-btn-edit">Edit</button>
-                  <button class="action-btn-delete">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Ali Raza</strong></td>
-                <td>ali.raza@student.gims.edu.pk</td>
-                <td><span class="role-badge role-student">Student</span></td>
-                <td>Computer Science</td>
-                <td>
-                  <button class="action-btn-edit">Edit</button>
-                  <button class="action-btn-delete">Delete</button>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Dr. Imran Malik</strong></td>
-                <td>imran.malik@gims.edu.pk</td>
-                <td><span class="role-badge role-teacher">Faculty</span></td>
-                <td>Information Technology</td>
-                <td>
-                  <button class="action-btn-edit">Edit</button>
-                  <button class="action-btn-delete">Delete</button>
-                </td>
+                <td colspan="5" style="text-align:center;">Loading users...</td>
               </tr>
             </tbody>
           </table>
@@ -182,35 +145,87 @@
       <form id="userForm">
         <div class="form-group">
           <label>Full Name</label>
-          <input type="text" class="form-control" placeholder="e.g. Dr. Hamza Ahmed" required>
+          <input type="text" id="userName" class="form-control" placeholder="e.g. Ali Raza" required>
+        </div>
+        <div class="form-group">
+          <label>Registration / ID No.</label>
+          <input type="text" id="userRegNo" class="form-control" placeholder="e.g. 22-ARID-1234 or SUP-01" required>
         </div>
         <div class="form-group">
           <label>Email Address</label>
-          <input type="email" class="form-control" placeholder="e.g. name@gims.edu.pk" required>
+          <input type="email" id="userEmail" class="form-control" placeholder="e.g. name@gims.edu.pk" required>
+        </div>
+        <div class="form-group">
+          <label>Default Password</label>
+          <input type="password" id="userPassword" class="form-control" placeholder="Set Initial Password (min 6 chars)" required>
         </div>
         <div class="form-group">
           <label>User Role</label>
-          <select class="form-control" required>
+          <select id="userRole" class="form-control" required>
             <option value="">Select Role...</option>
-            <option>PMO Admin</option>
-            <option>Faculty / Evaluator</option>
-            <option>Student</option>
+            <option value="pmo">PMO Admin</option>
+            <option value="supervisor">Faculty / Evaluator</option>
+            <option value="student">Student</option>
           </select>
         </div>
         <div class="form-group">
           <label>Department</label>
-          <select class="form-control" required>
+          <select id="userDept" class="form-control" required>
             <option value="">Select Department...</option>
-            <option>Computer Science</option>
-            <option>Software Engineering</option>
-            <option>Information Technology</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Information Technology">Information Technology</option>
           </select>
         </div>
-        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">Create User</button>
+        <button type="submit" id="btnSubmitUser" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">Create User</button>
       </form>
     </div>
   </div>
 
-  <script src="js/pmo-users.js"></script>
+  <!-- EDIT USER MODAL -->
+  <div class="modal" id="editUserModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Edit User Account</div>
+        <i class="fa-solid fa-xmark close-modal" id="closeEditModalBtn"></i>
+      </div>
+      <form id="editUserForm">
+        <input type="hidden" id="editUserId">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="editUserName" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Registration / ID No.</label>
+          <input type="text" id="editUserRegNo" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="editUserEmail" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>User Role</label>
+          <select id="editUserRole" class="form-control" required>
+            <option value="pmo">PMO Admin</option>
+            <option value="supervisor">Faculty / Evaluator</option>
+            <option value="student">Student</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Department</label>
+          <select id="editUserDept" class="form-control" required>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Information Technology">Information Technology</option>
+          </select>
+        </div>
+        <button type="submit" id="btnSaveEditUser" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+          Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/pmo-users.js"></script>
 </body>
 </html>

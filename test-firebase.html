@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firebase Connection Check</title>
+</head>
+<body>
+  <h3>Firebase Connection Status</h3>
+  <p id="status">Checking connection...</p>
+
+  <script type="module">
+    import { auth, db, collection, getDocs } from "./js/firebase-config.js";
+
+    const statusEl = document.getElementById("status");
+
+    async function checkFirebaseConnection() {
+      try {
+        console.log("Auth instance:", auth);
+        console.log("Firestore instance:", db);
+
+        // Firestore se read test (collection khali bhi ho to error nahi aata agar rules allow hon)
+        await getDocs(collection(db, "test_connection"));
+
+        statusEl.textContent = "Connected! Firebase Auth & Firestore are working.";
+        statusEl.style.color = "green";
+      } catch (err) {
+        console.error("Firebase Connection Error:", err);
+        statusEl.textContent = "Not Connected / Error: " + err.message;
+        statusEl.style.color = "red";
+      }
+    }
+
+    checkFirebaseConnection();
+  </script>
+</body>
+</html>
